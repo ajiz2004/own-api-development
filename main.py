@@ -53,3 +53,38 @@ def signup(request: SignupRequest):
             "email": new_user["email"]
         }
     }
+# Login request model
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8)
+
+
+@app.post("/login")
+def login(request: LoginRequest):
+
+    # Find user by email
+    for user in users:
+        if user["email"] == request.email:
+
+            # Verify password
+            if pwd_context.verify(request.password, user["password"]):
+
+                return {
+                    "message": "Login successful",
+                    "user": {
+                        "id": user["id"],
+                        "name": user["name"],
+                        "email": user["email"]
+                    }
+                }
+
+            else:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Incorrect password"
+                )
+
+    raise HTTPException(
+        status_code=401,
+        detail="Invalid email or password"
+    )
