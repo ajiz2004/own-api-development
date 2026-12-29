@@ -1,74 +1,105 @@
-# Sign Up API – FastAPI
+# FastAPI User Authentication API
 
-## Overview
-A REST API developed using Python and FastAPI to handle user registration. This project was created for learning and practicing API development and testing.
+A Python backend project implementing user registration and login APIs using FastAPI, SQLite, and password hashing.
 
-## Tech Stack
+This application serves as the backend for a separate Python Pytest API automation framework.
+
+## Technologies Used
+
 - Python 3.11
 - FastAPI
 - Pydantic
-- Passlib
+- SQLite
+- Passlib and bcrypt
 - Uvicorn
+- Python Logging
 
-## API Details
+## Features
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/signup` | Register a new user |
+### User Registration
 
-### Request Body
-```json
-{
-  "name": "Test User",
-  "email": "testuser@example.com",
-  "password": "Test@12345"
-}
-```
+Endpoint: `POST /signup`
 
-### Successful Response – 201
-```json
-{
-  "message": "User registered successfully",
-  "user": {
-    "id": 1,
-    "name": "Test User",
-    "email": "testuser@example.com"
-  }
-}
-```
+Supports:
+- User registration
+- Email validation
+- Password length validation
+- Duplicate email handling
+- Secure password hashing
+- SQLite database storage
 
-## Validations
-- Name must contain between 2 and 50 characters.
-- Email must have a valid email format.
-- Password must contain at least 8 characters.
-- Duplicate email registration is not allowed.
-- Passwords are hashed before being stored.
-- Password is not exposed in the API response.
+### User Login
 
-## Installation and Execution
+Endpoint: `POST /login`
 
-Install dependencies:
+Supports:
+- Email and password authentication
+- Password hash verification
+- Invalid credentials handling
+- User information retrieval
+
+## Database
+
+SQLite stores registered user information.
+
+The users table contains:
+
+- id
+- name
+- email
+- password (hashed)
+
+The database file is generated locally and excluded from Git.
+
+## Application Logging
+
+The application implements structured JSON logging.
+
+Each API request generates a log containing:
+
+- Timestamp
+- Request ID
+- HTTP method
+- Endpoint
+- Status code
+- Processing duration
+
+The request ID is also returned through the `X-Request-ID` response header.
+
+Application logs are written to `application.log`.
+
+## Installation
+
+Install the required Python packages:
 
 ```bash
-python -m pip install fastapi uvicorn "pydantic[email]" "passlib[bcrypt]"
+python -m pip install fastapi uvicorn email-validator "passlib[bcrypt]"
 ```
 
-Start the API:
+## Running the Application
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-API Base URL:
-`http://127.0.0.1:8000`
+The API runs locally at:
 
-Swagger Documentation:
-`http://127.0.0.1:8000/docs`
+http://127.0.0.1:8000
 
-## Notes
-- User data is stored temporarily in an in-memory list.
-- Data is cleared whenever the server restarts.
-- This is a practice project and is not intended for production use.
+## API Documentation
 
-## Purpose
-To understand REST API development, request validation, HTTP status codes, duplicate data handling, and password hashing using FastAPI.
+FastAPI provides interactive API documentation at:
+
+http://127.0.0.1:8000/docs
+
+## API Automation
+
+This backend is tested using a separate Pytest automation framework.
+
+Automation repository:
+
+https://github.com/ajiz2004/own-api-automation
+
+## Project Purpose
+
+This project was developed to practice backend API development, database integration, authentication validation, structured logging, and automated API testing.
